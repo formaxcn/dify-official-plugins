@@ -1,4 +1,4 @@
-version: 0.0.8
+version: 0.0.9
 type: plugin
 author: langgenius
 name: oaicompat_dify_model
@@ -20,7 +20,7 @@ resource:
       enabled: true
       llm: true
       text_embedding: true
-      rerank: false
+      rerank: true
       tts: false
       speech2text: false
       moderation: true
