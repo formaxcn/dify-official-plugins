@@ -3,6 +3,7 @@ from typing import Mapping, Optional
 from werkzeug import Request, Response
 from dify_plugin import Endpoint
 from dify_plugin.entities.model.rerank import (
+    RerankModelConfig,
     RerankResult,
 )
 
@@ -42,8 +43,7 @@ class OaicompatDifyModelEndpoint(Endpoint, BaseAuth):
         return_documents: bool = data.get("return_documents", True)
 
         rerank_response: RerankResult = self.session.model.rerank.invoke(
-            model=model.get("model"),
-            credentials=model.get("credentials", {}),
+            model_config=RerankModelConfig(**model),
             query=query,
             docs=documents,
             top_n=top_n,
